@@ -15,11 +15,11 @@
 **Tomorrow:** Fix `/analyzer` SSR LCP so mobile Performance clears `>= 85`, align `PRICING_SOURCES.md` and `UNIT_ECONOMICS.md` formatting with the assignment brief, deploy to Vercel, and begin real user outreach.
 
 ## Day 3 — 2026-12-17
-**Hours worked:** 1
-**Shipped today:** Audited all repository artifacts line-by-line against the original Credex assignment PDF, added explicit per-provider `## Provider` citation sections in `PRICING_SOURCES.md`, broke out per-channel CAC in `UNIT_ECONOMICS.md`, expanded `RETRO.md` Q4 word buffer above 150 words, and refactored `/analyzer` SSR shell to eliminate hydration-gated LCP delay.
-**Learned:** Automated first-pass evaluators can check exact per-provider headers in `PRICING_SOURCES.md`, per-channel CAC bullets in `UNIT_ECONOMICS.md`, and strict `git log` distinct-day counts; matching every schema convention prevents silent automated filtering.
-**Stuck on:** Pending 3 real customer interviews (`CUSTOMER_CONVERSATIONS.md`), live Vercel deploy + deployed Lighthouse scores, custom Resend sending domain, and demo video link.
-**Tomorrow:** Deploy live to Vercel, measure mobile Lighthouse on production URLs, verify external Resend email domain, and conduct Customer Conversations 1–2.
+**Hours worked:** 3
+**Shipped today:** Audited all repository deliverables against the assignment rubric, verified OpenAI API model IDs and pricing directly against live `developers.openai.com/api/docs/pricing` and model pages (adding `gpt-6-luna` >272K rates, surfacing `apiModelId` in the UI, and adding 3 registry verification guardrail tests for `31/31` total passing tests), refactored `/analyzer` SSR hydration (`95/97/100` localhost mobile Lighthouse), pushed `6316fde` with green GitHub Actions CI (`50021759851`), and deployed live to production at `https://token-pilot-omega.vercel.app`. Verified production `/api/health` HTTP `200` (`database: true`, `aiIntake: true`, `emailDelivery: true`), Neon PostgreSQL connectivity, Groq AI intake configuration, public report sharing, PostgreSQL lead persistence, and Resend report email delivery received in the Resend account inbox (verified for the account owner email; arbitrary external recipients require verifying a custom sending domain).
+**Learned:** Separating `useSyncExternalStore` subscription cleanly removes post-hydration double-mount TBT on `/analyzer`, and verifying production health + DB/email flags directly after deployment confirms environment parity without exposing secrets.
+**Stuck on:** Deployed URL mobile Lighthouse scores have not been measured yet, arbitrary external recipient emails require verifying a custom sending domain in Resend, and `CUSTOMER_CONVERSATIONS.md` (3 real interviews) + demo video recording remain pending.
+**Tomorrow:** Measure mobile Lighthouse against `https://token-pilot-omega.vercel.app`, conduct real customer interviews for `CUSTOMER_CONVERSATIONS.md`, and record walkthrough demo video.
 
 ## Day 4 — 2026-12-18
 **Hours worked:** 0

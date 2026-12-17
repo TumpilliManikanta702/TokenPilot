@@ -4,7 +4,7 @@ TokenPilot helps engineering leaders and founders analyze multi-provider LLM wor
 
 **Built for:** CTOs, founding engineers, AI engineering leads, and backend engineers managing production LLM expenditure across OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq.
 
-- **Deployed URL:** *Pending Vercel production deployment (verified locally on `next start`)*
+- **Deployed URL:** https://token-pilot-omega.vercel.app
 - **Demo Video:** *Pending walkthrough recording*
 
 ---
@@ -96,11 +96,15 @@ npm run test:run    # Vitest (31 tests across 5 suites; mocks external APIs)
 npm run build       # Production Next.js Turbopack build
 ```
 
-See [TESTS.md](TESTS.md) for the complete inventory of all 31 automated tests.
+See [TESTS.md](TESTS.md) for the complete inventory of all 31 automated tests and CI run [`50021759851`](https://github.com/TumpilliManikanta702/TokenPilot/actions/runs/50021759851) (commit `6316fde`, passed).
 
 ---
 
 ## Deployment (Vercel + Neon)
+
+- **Production Status (`https://token-pilot-omega.vercel.app`):** Deployed live with GitHub Actions CI (`6316fde`) passing, `/api/health` returning HTTP `200` (`database: true`, `aiIntake: true`, `emailDelivery: true`), Neon PostgreSQL connectivity verified, Groq AI intake configured, public report sharing verified, lead capture persisted in PostgreSQL, and optimization report email delivered and received in the Resend account inbox. *(Note: Resend delivery was verified for the account owner email; arbitrary external recipients require a verified custom sending domain. Deployed mobile Lighthouse scores have not yet been measured.)*
+
+Setup steps for replicating deployment:
 
 1. Create a Neon PostgreSQL database and apply migrations (`npx drizzle-kit migrate`).
 2. Import the GitHub repository into Vercel.

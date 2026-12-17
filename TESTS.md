@@ -63,3 +63,13 @@ npm run typecheck && npm run lint && npm run test:run && npm run build
 - **Test 29 — Registry URL, Date & Rate Invariants:** Verifies every model entry enforces `https://` official documentation URLs (with OpenAI pointing directly to `developers.openai.com/api/docs/pricing`), `YYYY-MM-DD` check dates, positive prices (`output >= input`), and valid context windows.
 - **Test 30 — OpenAI Allowlist & Verified Pricing Lock:** Prevents unverified OpenAI model IDs or modified standard/cache/batch/`>272K` long-context prices (`gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`) from silently entering the catalog.
 - **Test 31 — `PRICING_SOURCES.md` Parity:** Reads `PRICING_SOURCES.md` directly and verifies every registered OpenAI `apiModelId`, input/output rate, and model doc URL matches the documentation verbatim.
+
+---
+
+## CI & Production Verification Snapshot (2026-12-17)
+
+- **GitHub Actions CI (Commit `6316fde`):** Passed ([Run #50021759851](https://github.com/TumpilliManikanta702/TokenPilot/actions/runs/50021759851) — `Lint`, `TypeScript type-check`, `31/31` Vitest tests, and `Production build`).
+- **Live Production URL:** https://token-pilot-omega.vercel.app
+  - **`GET /api/health`:** Returned HTTP `200` (`status: "ok"`, `capabilities: { database: true, aiIntake: true, emailDelivery: true }`).
+  - **Integrations Verified Live:** Neon PostgreSQL connectivity, Groq AI intake configuration, PostgreSQL lead persistence, public report sharing, and Resend optimization report email delivery received in the account owner inbox (email delivery is verified for the Resend account email; sending to arbitrary external recipients requires a verified custom sending domain).
+  - **Not Yet Claimed / Pending:** Deployed production mobile Lighthouse scores and real customer interviews remain unexecuted until explicitly measured/conducted.
