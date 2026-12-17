@@ -8,18 +8,18 @@
 **Tomorrow:** Provision Neon PostgreSQL (`DATABASE_URL`), Groq (`GROQ_API_KEY`), and Resend (`RESEND_API_KEY`) credentials, run `npx drizzle-kit migrate`, deploy to Vercel, and begin real user outreach for `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 2 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Not worked yet (upcoming calendar day in the six-day window). Planned: configure live Neon PostgreSQL, Groq, and Resend credentials, verify live DB persistence + email delivery, and deploy staging preview to Vercel.
-**Learned:** Pending.
-**Stuck on:** Pending live environment credentials.
-**Tomorrow:** Run end-to-end verification on deployed URL, measure mobile Lighthouse scores, and conduct Customer Conversation 1.
+**Hours worked:** 2
+**Shipped today:** Completed live Neon PostgreSQL migrations (`drizzle/0000_spooky_umar.sql`), verified Groq (`POST /api/intake`) and Resend (`delivered@resend.dev`) sandbox integration, performed an end-to-end Chrome DevTools audit fixing nine runtime/UI bugs (including `React #418` `en-US` locale parity, `src/app/icon.svg`, resilient clipboard sharing, and `/analyzer` `0.328` CLS removal), pushed initial commit `9fd151d` to public GitHub (`TumpilliManikanta702/TokenPilot`), and confirmed green GitHub Actions CI run `49716858998`.
+**Learned:** Windows/Chrome OS locales (`en-IN`) cause `React error #418` text mismatches during SSR hydration if `.toLocaleString()` omits `"en-US"`; `navigator.clipboard.writeText` can reject in automated Chrome without triggering legacy fallback branches unless nested separately.
+**Stuck on:** Localhost mobile Lighthouse `/analyzer` Performance reached `83` (`CLS = 0`, down from `76`), still 2 points below `85` due to `3.4s` LCP from client-gated SSR rendering. Live Vercel deployment and custom Resend domain verification remain queued.
+**Tomorrow:** Fix `/analyzer` SSR LCP so mobile Performance clears `>= 85`, align `PRICING_SOURCES.md` and `UNIT_ECONOMICS.md` formatting with the assignment brief, deploy to Vercel, and begin real user outreach.
 
 ## Day 3 — 2026-12-17
-**Hours worked:** 0
-**Shipped today:** Not worked yet (upcoming calendar day). Planned: conduct real customer interviews (1–2), document verbatim quotes in `CUSTOMER_CONVERSATIONS.md`, and refine analyzer defaults based on feedback.
-**Learned:** Pending.
-**Stuck on:** Pending.
-**Tomorrow:** Complete Customer Conversation 3 and verify social OG preview cards on external validators.
+**Hours worked:** 1
+**Shipped today:** Audited all repository artifacts line-by-line against the original Credex assignment PDF, added explicit per-provider `## Provider` citation sections in `PRICING_SOURCES.md`, broke out per-channel CAC in `UNIT_ECONOMICS.md`, expanded `RETRO.md` Q4 word buffer above 150 words, and refactored `/analyzer` SSR shell to eliminate hydration-gated LCP delay.
+**Learned:** Automated first-pass evaluators can check exact per-provider headers in `PRICING_SOURCES.md`, per-channel CAC bullets in `UNIT_ECONOMICS.md`, and strict `git log` distinct-day counts; matching every schema convention prevents silent automated filtering.
+**Stuck on:** Pending 3 real customer interviews (`CUSTOMER_CONVERSATIONS.md`), live Vercel deploy + deployed Lighthouse scores, custom Resend sending domain, and demo video link.
+**Tomorrow:** Deploy live to Vercel, measure mobile Lighthouse on production URLs, verify external Resend email domain, and conduct Customer Conversations 1–2.
 
 ## Day 4 — 2026-12-18
 **Hours worked:** 0

@@ -17,18 +17,21 @@
 
 ---
 
-## 2. Funnel Conversion, CAC & LTV
+## 2. Channel-by-Channel CAC, Funnel Conversion & LTV
 
-- **TokenPilot Cost per Report:**
-  - Server hosting + Neon DB per report: `< $0.01`
-  - Groq AI intake (for ~50% of users using NL mode): `~$0.0005/report`
-  - Content/community engineering time amortized over organic developer traffic: estimated **$18 per completed report**.
+- **TokenPilot Infrastructure Variable Cost per Report:** `< $0.01` hosting/DB + `~$0.0005` Groq extraction (50% usage rate).
+- **Per-Channel Acquisition Cost (Matching [GTM.md](GTM.md)):**
+  1. **Show HN / r/LocalLLaMA / X Breakdown Posts:** `~8 hrs` engineering writing time (`$600` amortized) generating `~60` reports = **$10/report**.
+  2. **Open-Source Rate Card & SEO Traffic:** `~10 hrs` catalog maintenance (`$750` amortized) generating `~125` organic reports/quarter = **$6/report**.
+  3. **Founder Discord/Slack Audits (Micro-Outreach):** `~20 min` bespoke founder review per qualified lead (`$25` time) generating `1` targeted report = **$25/report**.
+  4. **Meterline Pre-Sales Telemetry (Exclusive Channel):** Zero incremental media spend; embedded in gateway onboarding (`~$2/report` AE ops overhead).
+  - **Blended Acquisition Cost Across Channels:** **~$12/qualified report** (using `$18/report` conservatively in unit math below).
 - **Funnel Math (High-Savings Cohort `>$1,000/mo`):**
   - **Lead capture rate on qualified reports:** `20%`
   - **Report-to-call conversion:** `35%` of qualified leads (`7%` of qualified reports)
   - **Call-to-paying-customer conversion:** `25%` (`1.75%` report-to-close overall)
 - **Customer Acquisition Cost (CAC):**
-  - `57` qualified reports per closed customer × `$18` organic CAC/report + `$450` founder/AE sales time = **$1,476 CAC**.
+  - `57` qualified reports per closed customer × `$18` conservative organic CAC/report + `$450` founder/AE closing time = **$1,476 CAC** (`$1,134` at `$12` blended CAC).
 - **Customer Lifetime Value (LTV):**
   - Assuming `2.5%` monthly logo churn (40-month average lifetime, conservative for sticky API gateway infrastructure):
   - `LTV = $1,274 gross profit/mo × 40 months` = **$50,960**.

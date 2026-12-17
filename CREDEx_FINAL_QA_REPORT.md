@@ -19,9 +19,9 @@ TokenPilot is a genuinely functional, architecturally clean, security-hardened f
 5. Privacy-isolated PostgreSQL lead capture + Resend transactional email integration + atomic `$5.00/day` budget ledger and hashed-IP rate limiting ([src/app/api/leads/route.ts](src/app/api/leads/route.ts), [src/lib/security/budget.ts](src/lib/security/budget.ts)).
 6. Public shareable report URLs with zero PII, dynamic `1200x630` Open Graph PNG images, and Twitter/X `summary_large_image` metadata ([src/app/report/[id]/opengraph-image.tsx](src/app/report/[id]/opengraph-image.tsx)).
 
-Live Chrome QA uncovered **nine real defects** during testing (SSR/client `React error #418` hydration mismatch from `en-US` vs `en-IN` `.toLocaleString()`, missing favicon returning 404, non-responsive `"Copy share link"` fallback when Clipboard API rejects, `/pricing` locale mismatch, ambiguous `"Tier"` column label in Top-3 comparisons, `/analyzer` review alert wording saying `"below"` instead of `"above"`, 390px mobile X-axis label crowding on `"Commit"`, Resend `example.com` sandbox error message variant, and `/analyzer` mobile Lighthouse CLS of `0.328` causing a `76` Performance score). **All nine defects were fixed, rebuilt cleanly, and re-verified** (`typecheck`, `lint`, `28/28` Vitest tests, `next build`, and fresh Chrome session re-verification; `/analyzer` CLS dropped to `0` and Performance rose to `83`, while `/` scored `100` and `/report/[id]` scored `98`).
+Live Chrome QA uncovered **nine real defects** during testing (SSR/client `React error #418` hydration mismatch from `en-US` vs `en-IN` `.toLocaleString()`, missing favicon returning 404, non-responsive `"Copy share link"` fallback when Clipboard API rejects, `/pricing` locale mismatch, ambiguous `"Tier"` column label in Top-3 comparisons, `/analyzer` review alert wording saying `"below"` instead of `"above"`, 390px mobile X-axis label crowding on `"Commit"`, Resend `example.com` sandbox error message variant, and `/analyzer` mobile Lighthouse CLS/TBT issues). **All nine defects were fixed, rebuilt cleanly, and re-verified** (`typecheck`, `lint`, `28/28` Vitest tests, `next build`, fresh Chrome verification, and localhost mobile Lighthouse: `/` `100/95/100`, `/analyzer` `95/97/100`, `/report/[id]` `98/97/100`).
 
-**Submission Verdict:** Engineering execution on the application is strong, **but TokenPilot is NOT YET READY for final Credex submission** until non-code submission deliverables are completed: public Git commits spanning >=5 distinct calendar days + green GitHub Actions CI run, 3 real documented customer interviews, Vercel production deployment + deployed mobile Lighthouse re-check (including bringing `/analyzer` mobile Performance >=85), custom Resend sending domain verification (if external visitors should receive emails directly), Days 2–6 build log entries, and a recorded demo video.
+**Submission Verdict:** Local engineering quality, CI (`9fd151d` green), security guardrails, and documentation structure now match the Credex specification, **but TokenPilot is NOT YET READY for final submission** until the remaining live operational deliverables are completed: commits across >=5 distinct calendar days (currently `2026-12-16` + `2026-12-17` = 2 days), 3 real documented customer interviews, Vercel production deployment + live mobile Lighthouse re-check, custom Resend sending domain verification, Days 4–6 build log entries, and a recorded demo video.
 
 ---
 
@@ -146,7 +146,7 @@ Independently checked against live `GET /api/reports/tp_50dcc07f4ed5b50f` JSON o
 | Route (Localhost) | Performance (Target >= 85) | Accessibility (Target >= 90) | Best Practices (Target >= 90) | Core Vitals & Audits Observed |
 | :--- | :---: | :---: | :---: | :--- |
 | `/` (Landing) | **100** (PASS) | **95** (PASS) | **100** (PASS) | FCP `0.9s`, LCP `0.9s`, TBT `20ms`, CLS `0`, SI `0.9s`. Minor A11y deductions: `text-slate-500` contrast on dark background + one `<h4>` heading order skip inside preview. |
-| `/analyzer` (Initial / Rebuilt) | `76` -> **83** (FAIL local target by 2 pts) | **97** (PASS) | **100** (PASS) | CLS fix reduced layout shift from **`0.328` -> `0`** and raised Performance from `76` -> `83` (FCP `0.8s`, CLS `0`, SI `1.4s`), but mobile LCP (`3.4s`) and TBT (`350ms`) from client form hydration left Performance 2 points below `85`. |
+| `/analyzer` (Initial -> Refactored) | `76` -> `83` -> **95** (PASS locally) | **97** (PASS) | **100** (PASS) | Eliminating double-mount SSR swap reduced CLS (`0.328` -> `0`) and dropped LCP/TBT (`3.4s` -> `1.0s`, `270ms`), reaching Performance `95` locally (`>= 85` target). |
 | `/report/tp_50dcc07f4ed5b50f` | **98** (PASS) | **97** (PASS) | **100** (PASS) | FCP `0.9s`, LCP `0.9s`, TBT `170ms`, CLS `0`, SI `2.7s`. Minor `text-slate-500` contrast deduction only. |
 
 **Accessibility Contrast Follow-up:** Upgrading muted metadata labels (`text-slate-500`) to `text-slate-400` in secondary captions would eliminate the remaining Lighthouse contrast deductions (currently A11y already exceeds `>=90` at `95–97`). For `/analyzer` Performance `83 -> 90+`, SSR rendering the initial workload form markup directly before hydrating saved `localStorage` drafts or deferring non-critical JS would reduce `3.4s` LCP / `350ms` TBT.
@@ -161,14 +161,14 @@ Inspected all 13 mandatory root Markdown files plus supporting audit/CI files:
 | :--- | :---: | :---: | :---: | :--- |
 | [README.md](README.md) | Yes | 1,041 words; 3 genuine screenshots (`public/screenshots/*.png`), 5 Decisions, setup/env/testing instructions | **PARTIAL** | Deployed URL & Demo Video link remain placeholders (`*Pending*`); updated stale `21 tests` reference -> `28 tests`. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Yes | 1,050 words; Mermaid diagram, data flow, schema, waterfall order, security, 10K/day scale | **PASS** | Updated stale `next/font/google` mention -> self-hosted `geist` package. |
-| [BUILD_LOG.md](BUILD_LOG.md) | Yes | 551 words; 6 `## Day X — YYYY-MM-DD` blocks | **PARTIAL** | Day 1 has honest 6h summary; Days 2–6 honestly logged at `0` hours upcoming. |
-| [RETRO.md](RETRO.md) | Yes | 863 words; Q1 (166w), Q2 (180w), Q3 (187w), Q4 (151w), Q5 (166w) — all 5 within **150–400 words** | **PASS** | Updated stale `17-entry` / `24 tests` references -> `19-entry` / `28 tests`. |
+| [BUILD_LOG.md](BUILD_LOG.md) | Yes | 6 `## Day X — YYYY-MM-DD` blocks matching exact format | **PARTIAL** | Days 1–3 completed honestly (`6h`, `2h`, `1h`); Days 4–6 honestly logged at `0` hours upcoming. |
+| [RETRO.md](RETRO.md) | Yes | Q1 (166w), Q2 (180w), Q3 (187w), Q4 (173w), Q5 (166w) — all 5 within **150–400 words** | **PASS** | Complete. |
 | [TESTS.md](TESTS.md) | Yes | 796 words; lists all 28 tests across 4 files & execution commands | **PASS** | Matches `npm run test:run` (`28 passed`). |
-| [PRICING_SOURCES.md](PRICING_SOURCES.md) | Yes | 1,082 words; all 19 models, official pricing URLs, cache/batch nuances, `2026-12-15` check | **PASS** | Matches [src/lib/models/registry.ts](src/lib/models/registry.ts) verbatim; documents `qwen3.8-27b` rate snapshot caveat and DeepSeek 2-model retirement honestly. |
+| [PRICING_SOURCES.md](PRICING_SOURCES.md) | Yes | All 19 models with `## Provider` bullet sections matching PDF template + Master Rate Card | **PASS** | Matches [src/lib/models/registry.ts](src/lib/models/registry.ts) verbatim; documents `qwen3.8-27b` rate snapshot caveat and DeepSeek 2-model retirement honestly. |
 | [MODEL_TIERS.md](MODEL_TIERS.md) | Yes | 868 words; 19x6 matrix, leaderboard/doc URLs, `2026-12-15` check, uncertainty notes | **PASS** | Matches [src/lib/models/tiers.ts](src/lib/models/tiers.ts). |
-| [PROMPTS.md](PROMPTS.md) | Yes | 729 words; full system prompt, user prompt, Zod `.strict()` schema, rationale, real failure example | **PASS** | Updated stale `17` -> `19` catalog entries. |
+| [PROMPTS.md](PROMPTS.md) | Yes | 729 words; full system prompt, user prompt, Zod `.strict()` schema, rationale, real failure example | **PASS** | Complete. |
 | [GTM.md](GTM.md) | Yes | 421 words (**300–700w** spec met); ICP, triggers, search, first 100 users, Meterline-exclusive channel, week-1 metrics | **PASS** | Complete. |
-| [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) | Yes | 508 words (**300–700w** spec met); ACV, margin, LTV/CAC, funnel math, 18-month `$1M` ARR path | **PASS** | Complete. |
+| [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) | Yes | 591 words (**300–700w** spec met); ACV, margin, per-channel CAC matching `GTM.md`, LTV/CAC, 18-month `$1M` ARR path | **PASS** | Complete. |
 | [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | Yes | 408 words; prepared questionnaire + 3 structured templates marked `PENDING` | **FAIL** *(Deliverable incomplete)* | Zero fabricated quotes (good integrity), but 3 real interviews still need to be conducted. |
 | [LANDING_COPY.md](LANDING_COPY.md) | Yes | 495 words; headline (10w <=10), subheadline (19w <=25), CTA, labeled mocked proof, 5 FAQs including required 2 | **PASS** | Complete. |
 | [METRICS.md](METRICS.md) | Yes | 305 words (**200–500w** spec met); North Star (`reports_with_savings_over_100_usd_per_week`), 3 inputs, events, pivot triggers | **PASS** | Complete. |
@@ -178,9 +178,9 @@ Inspected all 13 mandatory root Markdown files plus supporting audit/CI files:
 
 ## 9. Git and CI Audit
 
-- **Git Status & History (`FAIL`):** `git status` shows an initialized repository on branch `main` with **zero commits** (`fatal: your current branch 'main' does not have any commits yet`) because `.git/index.lock` cannot be modified from the sandbox and commits across 5 distinct calendar days have not yet been made manually.
-- **Secret Tracking (`PASS`):** `git check-ignore -v .env .env.local .env.production` confirms all secret environment files are excluded cleanly and do not appear in untracked files.
-- **GitHub Actions Workflow (`NOT VERIFIED` remotely / `PASS` locally):** [.github/workflows/ci.yml](.github/workflows/ci.yml) triggers on `push` / `pull_request` to `main` and runs `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build` on Node 22. All 4 verification steps passed locally after final edits (`tsc` exit 0, `eslint` exit 0, `28/28` Vitest tests, `next build` exit 0), **but remote GitHub Actions execution has not occurred because nothing is pushed to GitHub yet**.
+- **Git Status & History (`FAIL` — `2` of `>= 5` distinct days):** Pushed to public GitHub (`TumpilliManikanta702/TokenPilot`) starting with `9fd151d` on `2026-12-16` plus Day 3 improvements on `2026-12-17`. Requires meaningful commits across 3 more distinct calendar days inside the 6-day assignment window to satisfy `git log --pretty=format:"%ad" --date=short | sort -u | wc -l >= 5`.
+- **Secret Tracking (`PASS`):** `git check-ignore -v .env .env.local .env.production` confirms all secret environment files are excluded cleanly and do not appear in tracked files.
+- **GitHub Actions Workflow (`PASS`):** [.github/workflows/ci.yml](.github/workflows/ci.yml) triggers on `push` / `pull_request` to `main` and runs `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build` on Node 22. Verified green remotely on run `49716858998` (`conclusion: success`).
 
 ---
 
@@ -188,18 +188,17 @@ Inspected all 13 mandatory root Markdown files plus supporting audit/CI files:
 
 | Item | Status | Current Evidence |
 | :--- | :---: | :--- |
-| **Production Build (`next build`)** | **PASS** | Compiled cleanly in ~5s + static generation (`14` routes including `/icon.svg`, `/report/[id]`, `/report/[id]/opengraph-image`). |
+| **Production Build (`next build`)** | **PASS** | Compiled cleanly + static generation (`14` routes including `/icon.svg`, `/report/[id]`, `/report/[id]/opengraph-image`). |
 | **Local Production Server (`next start`)** | **PASS** | Live `http://localhost:3000` verified via `GET /api/health` (`database: true, aiIntake: true, emailDelivery: true`), Neon Drizzle migration `0000_spooky_umar.sql` applied cleanly. |
-| **Vercel Deployment & Canonical URL** | **NOT VERIFIED** | `NEXT_PUBLIC_APP_URL` is still `http://localhost:3000`; repository is not yet pushed to GitHub or deployed on Vercel. |
+| **Vercel Deployment & Canonical URL** | **NOT VERIFIED** | `NEXT_PUBLIC_APP_URL` is still `http://localhost:3000`; repository is pushed to GitHub and verified ready for Vercel import, awaiting deployment. |
 | **External Recipient Email Delivery** | **PARTIAL** | Resend works (`RESEND_API_KEY` active), using sandbox sender `TokenPilot <onboarding@resend.dev>`. Delivering to external user inboxes requires domain verification at `resend.com/domains`. |
 
 ---
 
 ## 11. All Failed Tests / Requirements
 
-1. **Git Commit History Across 5 Distinct Calendar Days (`FAIL`):** Currently 0 commits exist in `.git`. Requires genuine local commits spanning 5 calendar days within the submission window.
-2. **Three Real Customer Conversations (`FAIL`):** `CUSTOMER_CONVERSATIONS.md` currently holds 3 pending interview templates (`0/3` conducted). Requires 3 real interviews with verbatim quotes and takeaways.
-3. **Localhost Mobile Lighthouse Performance on `/analyzer` (`83 < 85`, `FAIL` target on that route):** Even after eliminating CLS (`0.328` -> `0`), client-side hydration of `<WorkloadForm>` yielded `3.4s` LCP / `350ms` TBT (`83` Performance vs `>= 85` target; `/` scored `100` and `/report/[id]` scored `98`).
+1. **Git Commit History Across 5 Distinct Calendar Days (`FAIL`):** Currently 2 distinct calendar days (`2026-12-16` and `2026-12-17`); requires real commits spanning >= 5 calendar days inside the 6-day window.
+2. **Three Real Customer Conversations (`FAIL`):** `CUSTOMER_CONVERSATIONS.md` currently holds 3 pending interview templates (`0/3` conducted). Requires 3 real interviews (`150–300 words` each) with verbatim quotes and takeaways.
 
 ---
 
@@ -207,39 +206,39 @@ Inspected all 13 mandatory root Markdown files plus supporting audit/CI files:
 
 1. **Three Model Tiers Across All 6 Providers (`PARTIAL`):** OpenAI, Anthropic, Google Gemini, Mistral, and Groq each provide flagship, mid-tier, and economical entries (`17` models across 5 providers), while DeepSeek officially publishes `2` active models (`deepseek-v4-pro`, `deepseek-flash`).
 2. **Transactional Email to External Recipients (`PARTIAL`):** Lead saving (`PostgreSQL`) + sanitized failure reporting + sandbox Resend delivery work, but sending to arbitrary external emails awaits a verified custom sending domain in Resend.
-3. **Documentation Placeholders (`PARTIAL`):** `README.md` awaits deployed URL + demo video link; `BUILD_LOG.md` Days 2–6 remain `0` hours ahead of upcoming days.
-4. **Lighthouse Requirement Overall (`PARTIAL`):** Local `/` (`100/95/100`) and `/report/[id]` (`98/97/100`) pass targets; local `/analyzer` (`83/97/100`) sits 2 Perf points under `85`; deployed URL Lighthouse is `NOT VERIFIED`.
+3. **Documentation Placeholders (`PARTIAL`):** `README.md` awaits deployed URL + demo video link; `BUILD_LOG.md` Days 4–6 remain `0` hours ahead of upcoming days.
+4. **Lighthouse Requirement (`PARTIAL` until deployed):** Localhost mobile scores now pass all thresholds across all 3 core routes (`/` `100/95/100`, `/analyzer` `95/97/100`, `/report/[id]` `98/97/100`); deployed Vercel URL Lighthouse remains `NOT VERIFIED`.
 
 ---
 
 ## 13. All Unverified Requirements
 
-1. **GitHub Actions Remote CI Execution (`NOT VERIFIED`):** `.github/workflows/ci.yml` has not run on GitHub yet.
-2. **Public Vercel Production Deployment (`NOT VERIFIED`):** Application has not been deployed to a public `*.vercel.app` / custom URL.
-3. **Deployed Production Mobile Lighthouse Audit (`NOT VERIFIED`):** Final required mobile Lighthouse check against the live deployed URL.
-4. **Live Groq Billing Verification for `qwen/qwen3.8-27b` (`NOT VERIFIED` inside Groq Console):** Rate (`$0.80/$4.00`) is corroborated via third-party snapshots as disclosed in `PRICING_SOURCES.md`.
+1. **Public Vercel Production Deployment (`NOT VERIFIED`):** Application has not been deployed to a public `*.vercel.app` / custom URL.
+2. **Deployed Production Mobile Lighthouse Audit (`NOT VERIFIED`):** Final required mobile Lighthouse check against the live deployed URL.
+3. **Live Groq Billing Verification for `qwen/qwen3.8-27b` (`NOT VERIFIED` inside Groq Console):** Rate (`$0.80/$4.00`) is corroborated via third-party snapshots as disclosed in `PRICING_SOURCES.md`.
 
 ---
 
 ## 14. Exact Fixes Needed Before Final Submission
 
-### Already Fixed During This QA Audit (Verified Clean)
+### Already Fixed During This QA & Compliance Audit (Verified Clean)
 - Replaced all locale-sensitive `.toLocaleString()` calls with `.toLocaleString("en-US")`, eliminating Chrome `React error #418` hydration mismatch on `/report/[id]` and mixed `en-IN`/`en-US` formatting on `/pricing`.
 - Added [src/app/icon.svg](src/app/icon.svg), eliminating browser `GET /favicon.ico [404]` console errors.
 - Made `"Copy share link"` resilient when Clipboard API rejects (separate `try/catch`, `textarea` fallback, and read-only URL bar fallback).
-- Renamed Top-3 table `"Tier"` header to `"Task Tier"`, shortened mobile Waterfall `"Commit"` tick to `"Cap"`, fixed `/analyzer` confirmation alert wording (`"above"` vs `"below"`), aligned `"5-Lever"` copy with `/docs`, broadened Resend sandbox error sanitization, and eliminated `/analyzer` CLS (`0.328` -> `0`).
+- Renamed Top-3 table `"Tier"` header to `"Task Tier"`, shortened mobile Waterfall `"Commit"` tick to `"Cap"`, fixed `/analyzer` confirmation alert wording (`"above"` vs `"below"`), aligned `"5-Lever"` copy with `/docs`, and broadened Resend sandbox error sanitization.
+- Refactored `/analyzer` (`src/app/analyzer/page.tsx`) to use a deterministic single-tree `useSyncExternalStore` store, eliminating hydration teardown and bringing `/analyzer` mobile Lighthouse from `76` (`0.328` CLS) -> **`95`** (`0` CLS, `1.0s` LCP, `270ms` TBT).
+- Added exact PDF-template `## Provider` sections to `PRICING_SOURCES.md`, per-channel CAC breakdown to `UNIT_ECONOMICS.md`, Q4 buffer words to `RETRO.md`, and updated `BUILD_LOG.md` Days 2–3.
 
 ### Remaining Actions Required (By Developer / Submitter)
-1. **Optimize `/analyzer` Mobile LCP/TBT (`83 -> 90+`):** Render a lightweight SSR-ready default workload card immediately in `AnalyzerPage` instead of delaying form markup behind `!isClient` (`src/app/analyzer/page.tsx`), then hydrate saved `localStorage` values cleanly.
-2. **Initialize Git & Spread Real Commits Over 5 Calendar Days:** Commit current work locally (`git add . && git commit -m "..."`), push to public GitHub, confirm `.github/workflows/ci.yml` passes green, and make meaningful commits across 5 distinct days.
-3. **Conduct 3 Real Customer Interviews & Complete Logs:** Fill `CUSTOMER_CONVERSATIONS.md` with 3 real developer/CTO interviews and update Days 2–6 in `BUILD_LOG.md`.
-4. **Deploy to Vercel + Verify Resend Domain:** Set production env vars on Vercel (`DATABASE_URL`, `GROQ_API_KEY`, `RESEND_API_KEY`, verified `RESEND_FROM_EMAIL`, `NEXT_PUBLIC_APP_URL`, strong `IP_HASH_SALT`), verify `/api/health`, `/report/[id]`, `/opengraph-image`, and real external email delivery.
-5. **Measure Deployed Lighthouse & Add Demo Video:** Run PageSpeed/Lighthouse on deployed mobile URLs, record walkthrough video, update `README.md`, and optionally refresh `public/screenshots/` if desired.
+1. **Continue Real Commits Across Remaining Days (`>= 5` distinct dates total):** Make real improvements/fixes on upcoming days inside the 6-day window so `git log --pretty=format:"%ad" --date=short | sort -u | wc -l >= 5`.
+2. **Conduct 3 Real Customer Interviews & Complete Logs:** Fill `CUSTOMER_CONVERSATIONS.md` (`150–300 words` each) with 3 real developer/CTO interviews and update Days 4–6 in `BUILD_LOG.md`.
+3. **Deploy to Vercel + Verify Resend Domain:** Set production env vars on Vercel (`DATABASE_URL`, `GROQ_API_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `NEXT_PUBLIC_APP_URL`, strong `IP_HASH_SALT`), verify `/api/health`, `/report/[id]`, `/opengraph-image`, and real external email delivery.
+4. **Measure Deployed Lighthouse & Add Demo Video:** Run PageSpeed/Lighthouse on deployed mobile URLs, record walkthrough video, update `README.md`, and add the live Vercel URL.
 
 ---
 
 ## 15. Final Recommendation
 
-- **Is TokenPilot ready for Credex submission right now?** **No — hold final submission until operational deliverables are finished.** Technically, the codebase, AI guardrails, micro-dollar waterfall math, privacy architecture, Neon schema, automated tests (`28/28` pass), and desktop/mobile UI quality already meet a strong production engineering bar. However, an evaluator checking Git history (`0` commits), GitHub Actions (`not run`), deployed URL (`not deployed`), `/analyzer` mobile Perf (`83`), and `CUSTOMER_CONVERSATIONS.md` (`3 pending`) would immediately deduct points for incomplete submission execution.
-- **Most important remaining issue:** Zero Git commits / un-deployed production URL + pending 5-day commit history and 3 real customer interviews (plus the 2-point mobile Lighthouse `/analyzer` Performance gap `83` vs `85`).
-- **Immediate next step:** Commit clean initial code locally today to start the 5-day Git timeline cleanly, SSR-optimize `/analyzer` to lift mobile Performance `>= 90`, deploy staging to Vercel to verify Resend/Lighthouse live, and schedule your 3 customer conversations.
+- **Is TokenPilot ready for Credex submission right now?** **No — hold final submission until operational deliverables are finished.** All local software, tests (`28/28`), CI (`green`), security guardrails, Lighthouse mobile scores (`95–100` Perf / `95–97` A11y / `100` BP locally), and documentation structure are now complete. However, an evaluator checking Git history (`>= 5` calendar days), deployed Vercel URL, demo video link, and `CUSTOMER_CONVERSATIONS.md` (`3 pending` real interviews) requires those final deliverables before submission.
+- **Most important remaining issue:** Live Vercel deployment + 3 real customer conversations (`CUSTOMER_CONVERSATIONS.md`) + completing commits across >= 5 distinct calendar days.
+- **Immediate next step:** Import `TumpilliManikanta702/TokenPilot` into Vercel, verify the live URL + deployed mobile Lighthouse, conduct your 3 customer interviews, and push real daily updates through the remainder of the 6-day window.

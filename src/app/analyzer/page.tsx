@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
@@ -19,7 +19,6 @@ import {
 } from "@/lib/validation/workload";
 import { AiIntakePanel } from "@/components/analyzer/ai-intake-panel";
 import {
-  createDefaultDraftLine,
   type DraftWorkloadLine,
 } from "@/components/analyzer/types";
 import { WorkloadForm } from "@/components/analyzer/workload-form";
@@ -27,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "tokenpilot:analyzer:v1";
+const STORAGE_EVENT = "tokenpilot:analyzer-storage";
 const EPHEMERAL_REPORT_KEY = "tokenpilot:ephemeral-report";
 
 interface StoredAnalyzerState {
@@ -38,25 +38,63 @@ interface StoredAnalyzerState {
   userConfirmedReview?: boolean;
 }
 
-const emptySubscribe = () => () => {};
+const DEFAULT_ANALYZER_LINE: DraftWorkloadLine = {
+  id: "line-default-1",
+  label: "Primary LLM Workload",
+  provider: "openai",
+  modelId: "gpt-6.3-astra",
+  monthlyRequests: 50_000,
+  avgInputTokens: 2_000,
+  avgOutputTokens: 500,
+  taskType: "chat",
+  qualityRequirement: "good_enough",
+  repeatedPrefixPct: 40,
+  batchEligiblePct: 0,
+  inferredFields: [],
+  missingFields: [],
+};
 
-function loadInitialAnalyzerState(): StoredAnalyzerState {
-  const fallback: StoredAnalyzerState = {
-    mode: "ai",
-    lines: [createDefaultDraftLine(1)],
-    routingSplitPct: 30,
-    includeCommittedCapacity: true,
-    requiresReviewConfirmation: false,
-    userConfirmedReview: false,
+const DEFAULT_ANALYZER_STATE: StoredAnalyzerState = {
+  mode: "ai",
+  lines: [DEFAULT_ANALYZER_LINE],
+  routingSplitPct: 30,
+  includeCommittedCapacity: true,
+  requiresReviewConfirmation: false,
+  userConfirmedReview: false,
+};
+
+let memoryStorageFallback: string | null = null;
+
+function subscribeAnalyzerStorage(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener(STORAGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(STORAGE_EVENT, callback);
   };
+}
+
+function getClientStorageSnapshot(): string | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return fallback;
+    return window.localStorage.getItem(STORAGE_KEY) ?? memoryStorageFallback;
+  } catch {
+    return memoryStorageFallback;
+  }
+}
+
+function getServerStorageSnapshot(): string | null {
+  return null;
+}
+
+function parseStoredAnalyzerState(raw: string | null): StoredAnalyzerState {
+  if (!raw) return DEFAULT_ANALYZER_STATE;
+  try {
     const parsed = JSON.parse(raw) as Partial<StoredAnalyzerState>;
     const restoredLines =
       Array.isArray(parsed.lines) && parsed.lines.length > 0
         ? parsed.lines
-        : fallback.lines;
+        : DEFAULT_ANALYZER_STATE.lines;
     const hasAiFlags = restoredLines.some(
       (line) =>
         (line.inferredFields?.length ?? 0) > 0 ||
@@ -76,59 +114,48 @@ function loadInitialAnalyzerState(): StoredAnalyzerState {
       userConfirmedReview: Boolean(parsed.userConfirmedReview),
     };
   } catch {
-    return fallback;
+    return DEFAULT_ANALYZER_STATE;
+  }
+}
+
+function writeStoredAnalyzerState(next: StoredAnalyzerState | null): void {
+  const serialized = next ? JSON.stringify(next) : null;
+  memoryStorageFallback = serialized;
+  try {
+    if (serialized === null) {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(STORAGE_KEY, serialized);
+    }
+  } catch {
+    // Ignore quota errors
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(STORAGE_EVENT));
   }
 }
 
 export default function AnalyzerPage() {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
-
-  if (!isClient) {
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8 min-h-[1400px]">
-        <div className="flex flex-col gap-4 border-b border-slate-800/80 pb-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2 max-w-2xl">
-            <Badge variant="cyan">Workload Analyzer · Zero Login Required</Badge>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-              Configure Your LLM Workloads
-            </h1>
-            <p className="text-sm text-slate-400">
-              Start with a plain-English description or build structured workload lines
-              directly. All calculations run deterministically after you confirm.
-            </p>
-          </div>
-          <div className="h-10 w-64 rounded-xl border border-slate-800 bg-[#0B1120]" />
-        </div>
-        <div className="h-[340px] rounded-2xl border border-slate-800 bg-[#0B1120] animate-pulse" />
-        <div className="h-[720px] rounded-2xl border border-slate-800 bg-[#0B1120] animate-pulse" />
-      </div>
-    );
-  }
-
   return <AnalyzerWorkspace />;
 }
 
 function AnalyzerWorkspace() {
+  const storedRaw = useSyncExternalStore(
+    subscribeAnalyzerStorage,
+    getClientStorageSnapshot,
+    getServerStorageSnapshot,
+  );
+  const state = useMemo(() => parseStoredAnalyzerState(storedRaw), [storedRaw]);
+  const {
+    mode,
+    lines,
+    routingSplitPct,
+    includeCommittedCapacity,
+    requiresReviewConfirmation = false,
+    userConfirmedReview = false,
+  } = state;
+
   const router = useRouter();
-  const [initial] = useState<StoredAnalyzerState>(() =>
-    loadInitialAnalyzerState(),
-  );
-  const [mode, setMode] = useState<"ai" | "manual">(initial.mode);
-  const [lines, setLines] = useState<DraftWorkloadLine[]>(initial.lines);
-  const [routingSplitPct, setRoutingSplitPct] = useState<number>(
-    initial.routingSplitPct,
-  );
-  const [includeCommittedCapacity, setIncludeCommittedCapacity] =
-    useState<boolean>(initial.includeCommittedCapacity);
-  const [requiresReviewConfirmation, setRequiresReviewConfirmation] =
-    useState<boolean>(Boolean(initial.requiresReviewConfirmation));
-  const [userConfirmedReview, setUserConfirmedReview] = useState<boolean>(
-    Boolean(initial.userConfirmedReview),
-  );
   const [validationErrors, setValidationErrors] = useState<
     Record<string, string>
   >({});
@@ -137,29 +164,12 @@ function AnalyzerWorkspace() {
     error: string | null;
   }>({ loading: false, error: null });
 
-  // Persist form state cleanly on edits (never email or company PII)
-  useEffect(() => {
-    try {
-      const state: StoredAnalyzerState = {
-        mode,
-        lines,
-        routingSplitPct,
-        includeCommittedCapacity,
-        requiresReviewConfirmation,
-        userConfirmedReview,
-      };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [
-    mode,
-    lines,
-    routingSplitPct,
-    includeCommittedCapacity,
-    requiresReviewConfirmation,
-    userConfirmedReview,
-  ]);
+  function updateState(
+    updater: (prev: StoredAnalyzerState) => StoredAnalyzerState,
+  ) {
+    const current = parseStoredAnalyzerState(getClientStorageSnapshot());
+    writeStoredAnalyzerState(updater(current));
+  }
 
   const unconfirmedAiCount = useMemo(
     () =>
@@ -211,25 +221,19 @@ function AnalyzerWorkspace() {
       };
     });
 
-    setLines(mapped);
-    setRequiresReviewConfirmation(true);
-    setUserConfirmedReview(false);
+    updateState((prev) => ({
+      ...prev,
+      lines: mapped,
+      requiresReviewConfirmation: true,
+      userConfirmedReview: false,
+    }));
     setValidationErrors({});
   }
 
   function handleReset() {
-    setLines([createDefaultDraftLine(1)]);
-    setRoutingSplitPct(30);
-    setIncludeCommittedCapacity(true);
-    setRequiresReviewConfirmation(false);
-    setUserConfirmedReview(false);
+    writeStoredAnalyzerState(null);
     setValidationErrors({});
     setSubmitState({ loading: false, error: null });
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
   }
 
   function validateDrafts(): WorkloadLineInput[] | null {
@@ -397,7 +401,7 @@ function AnalyzerWorkspace() {
             role="tab"
             type="button"
             aria-selected={mode === "ai"}
-            onClick={() => setMode("ai")}
+            onClick={() => updateState((prev) => ({ ...prev, mode: "ai" }))}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
               mode === "ai"
                 ? "bg-slate-800 text-cyan-300"
@@ -411,7 +415,7 @@ function AnalyzerWorkspace() {
             role="tab"
             type="button"
             aria-selected={mode === "manual"}
-            onClick={() => setMode("manual")}
+            onClick={() => updateState((prev) => ({ ...prev, mode: "manual" }))}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
               mode === "manual"
                 ? "bg-slate-800 text-cyan-300"
@@ -427,7 +431,9 @@ function AnalyzerWorkspace() {
       {mode === "ai" && (
         <AiIntakePanel
           onExtracted={handleAiExtracted}
-          onFallbackToManual={() => setMode("manual")}
+          onFallbackToManual={() =>
+            updateState((prev) => ({ ...prev, mode: "manual" }))
+          }
         />
       )}
 
@@ -454,8 +460,12 @@ function AnalyzerWorkspace() {
               type="checkbox"
               checked={userConfirmedReview}
               onChange={(e) => {
-                setUserConfirmedReview(e.target.checked);
-                if (e.target.checked) {
+                const checked = e.target.checked;
+                updateState((prev) => ({
+                  ...prev,
+                  userConfirmedReview: checked,
+                }));
+                if (checked) {
                   setSubmitState((prev) => ({ ...prev, error: null }));
                 }
               }}
@@ -472,13 +482,17 @@ function AnalyzerWorkspace() {
       <WorkloadForm
         lines={lines}
         onChangeLines={(updated) => {
-          setLines(updated);
+          updateState((prev) => ({ ...prev, lines: updated }));
           setValidationErrors({});
         }}
         routingSplitPct={routingSplitPct}
-        onChangeRoutingSplitPct={setRoutingSplitPct}
+        onChangeRoutingSplitPct={(val) =>
+          updateState((prev) => ({ ...prev, routingSplitPct: val }))
+        }
         includeCommittedCapacity={includeCommittedCapacity}
-        onChangeIncludeCommittedCapacity={setIncludeCommittedCapacity}
+        onChangeIncludeCommittedCapacity={(val) =>
+          updateState((prev) => ({ ...prev, includeCommittedCapacity: val }))
+        }
         onReset={handleReset}
         validationErrors={validationErrors}
       />
