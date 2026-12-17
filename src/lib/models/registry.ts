@@ -10,7 +10,7 @@ export const PROVIDER_META: Record<
   openai: {
     name: "OpenAI",
     shortLabel: "OpenAI",
-    officialPricingUrl: "https://openai.com/api/pricing/",
+    officialPricingUrl: "https://developers.openai.com/api/docs/pricing",
   },
   anthropic: {
     name: "Anthropic",
@@ -87,10 +87,10 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
       notes:
         "OpenAI Batch API provides a flat 50% discount with a 24h async completion window. Does not stack with prompt caching.",
     },
-    officialPricingUrl: "https://openai.com/api/pricing/",
-    lastVerifiedDate: PRICING_LAST_VERIFIED_DATE,
+    officialPricingUrl: "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    lastVerifiedDate: "2026-12-17",
     pricingNotes:
-      "Latest OpenAI flagship; prompts above 272K input tokens trigger long-context pricing (~2x input, 1.5x output).",
+      "Latest OpenAI flagship; prompts above 272K input tokens trigger long-context pricing ($16.00/M in, $60.00/M out; 2x input/cache, 1.5x output).",
   },
   {
     id: "gpt-6.2-astra",
@@ -123,10 +123,10 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
       notes:
         "OpenAI Batch API provides a flat 50% discount with a 24h async completion window. Does not stack with prompt caching.",
     },
-    officialPricingUrl: "https://openai.com/api/pricing/",
-    lastVerifiedDate: PRICING_LAST_VERIFIED_DATE,
+    officialPricingUrl: "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    lastVerifiedDate: "2026-12-17",
     pricingNotes:
-      "Prompts above 272K input tokens trigger long-context pricing (~2x input, 1.5x output).",
+      "Prompts above 272K input tokens trigger long-context pricing ($16.00/M in, $60.00/M out; 2x input/cache, 1.5x output).",
   },
   {
     id: "gpt-6.2-sol",
@@ -158,8 +158,8 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
       outputPerMillionUsd: 5.0,
       notes: "50% Batch API discount across input and output; incompatible with caching.",
     },
-    officialPricingUrl: "https://openai.com/api/pricing/",
-    lastVerifiedDate: PRICING_LAST_VERIFIED_DATE,
+    officialPricingUrl: "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    lastVerifiedDate: "2026-12-17",
     pricingNotes: "Mid-tier workhorse in the GPT-6 series.",
   },
   {
@@ -192,8 +192,8 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
       outputPerMillionUsd: 2.5,
       notes: "50% Batch API discount; incompatible with prompt caching.",
     },
-    officialPricingUrl: "https://openai.com/api/pricing/",
-    lastVerifiedDate: PRICING_LAST_VERIFIED_DATE,
+    officialPricingUrl: "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    lastVerifiedDate: "2026-12-17",
     pricingNotes: "Balanced mid-low GPT-6 option for multimodal and general tasks.",
   },
   {
@@ -205,6 +205,9 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
     providerTier: "economical",
     inputPerMillionUsd: 0.1,
     outputPerMillionUsd: 0.5,
+    longContextThresholdTokens: 272_000,
+    longContextInputPerMillionUsd: 0.2,
+    longContextOutputPerMillionUsd: 0.75,
     contextWindow: 1_050_000,
     caching: {
       supported: true,
@@ -223,9 +226,10 @@ export const MODEL_REGISTRY: readonly ModelCatalogEntry[] = [
       outputPerMillionUsd: 0.25,
       notes: "50% Batch API discount; incompatible with prompt caching.",
     },
-    officialPricingUrl: "https://openai.com/api/pricing/",
-    lastVerifiedDate: PRICING_LAST_VERIFIED_DATE,
-    pricingNotes: "High-volume economical tier in the GPT-6 family.",
+    officialPricingUrl: "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    lastVerifiedDate: "2026-12-17",
+    pricingNotes:
+      "High-volume economical tier in the GPT-6 family; >272K input triggers 2x input/cache ($0.20/M) and 1.5x output ($0.75/M).",
   },
 
   // ===================== ANTHROPIC =====================

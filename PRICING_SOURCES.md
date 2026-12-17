@@ -10,13 +10,13 @@ Verification date: `2026-12-15`
 ## Provider Pricing Breakdown (Per-Model & Prompt Caching Citations)
 
 ## OpenAI
-- GPT-6.3 Astra (`gpt-6.3-astra`): input $8.00 / output $40.00 per 1M tokens (>272K context: $16.00 / $60.00) — https://openai.com/api/pricing/ — checked 2026-12-15
-- GPT-6.2 Astra (`gpt-6.2-astra`): input $8.00 / output $40.00 per 1M tokens (>272K context: $16.00 / $60.00) — https://openai.com/api/pricing/ — checked 2026-12-15
-- GPT-6.2 Sol (`gpt-6.2-sol`): input $2.00 / output $10.00 per 1M tokens (>272K context: $4.00 / $15.00) — https://openai.com/api/pricing/ — checked 2026-12-15
-- GPT-6.1 Terra (`gpt-6.1-terra`): input $1.00 / output $5.00 per 1M tokens (>272K context: $2.00 / $7.50) — https://openai.com/api/pricing/ — checked 2026-12-15
-- GPT-6 Luna (`gpt-6-luna`): input $0.10 / output $0.50 per 1M tokens — https://openai.com/api/pricing/ — checked 2026-12-15
-- Prompt caching (OpenAI GPT-6 tier): 30-min cache write $10.00 / $2.50 / $1.25 / $0.125 per 1M tokens; cache read $0.40 / $0.10 / $0.05 / $0.01 per 1M tokens (min 1,024 tokens) — https://openai.com/api/pricing/ — checked 2026-12-15
-- Batch API: 50% discount across listed OpenAI models; mutually exclusive with prompt caching — https://openai.com/api/pricing/ — checked 2026-12-15
+- GPT-6.3 Astra (`gpt-6.3-astra`): input $8.00 / output $40.00 per 1M tokens (>272K context: $16.00 / $60.00) — https://developers.openai.com/api/docs/models/gpt-6.3-astra — checked 2026-12-17
+- GPT-6.2 Astra (`gpt-6.2-astra`): input $8.00 / output $40.00 per 1M tokens (>272K context: $16.00 / $60.00) — https://developers.openai.com/api/docs/models/gpt-6.2-astra — checked 2026-12-17
+- GPT-6.2 Sol (`gpt-6.2-sol`): input $2.00 / output $10.00 per 1M tokens (>272K context: $4.00 / $15.00) — https://developers.openai.com/api/docs/models/gpt-6.2-sol — checked 2026-12-17
+- GPT-6.1 Terra (`gpt-6.1-terra`): input $1.00 / output $5.00 per 1M tokens (>272K context: $2.00 / $7.50) — https://developers.openai.com/api/docs/models/gpt-6.1-terra — checked 2026-12-17
+- GPT-6 Luna (`gpt-6-luna`): input $0.10 / output $0.50 per 1M tokens (>272K context: $0.20 / $0.75) — https://developers.openai.com/api/docs/models/gpt-6-luna — checked 2026-12-17
+- Prompt caching (OpenAI GPT-6 tier): 30-min cache write $10.00 / $2.50 / $1.25 / $0.125 per 1M tokens; cache read $0.40 / $0.10 / $0.05 / $0.01 per 1M tokens (min 1,024 tokens) — https://developers.openai.com/api/docs/guides/prompt-caching — checked 2026-12-17
+- Batch API: 50% discount across listed OpenAI models; mutually exclusive with prompt caching — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
 
 ## Anthropic
 - Claude Opus 5.5 (`claude-opus-5-5`): input $4.00 / output $20.00 per 1M tokens — https://www.anthropic.com/pricing — checked 2026-12-15
@@ -58,11 +58,11 @@ Verification date: `2026-12-15`
 
 | Provider | Model (`modelId`) | Tier Slot | Input ($/1M) | Output ($/1M) | Cache Write ($/1M) | Cache Read ($/1M) | Min Cache Tokens | Batch Pricing | Context Window | Official Source URL | Date Checked |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **OpenAI** | GPT-6.3 Astra (`gpt-6.3-astra`) | Flagship | $8.00 | $40.00 | $10.00 (30m) | $0.40 | 1,024 | 50% off ($4.00 / $20.00) | 1,050,000 | https://openai.com/api/pricing/ | 2026-12-15 |
-| **OpenAI** | GPT-6.2 Astra (`gpt-6.2-astra`) | Flagship | $8.00 | $40.00 | $10.00 (30m) | $0.40 | 1,024 | 50% off ($4.00 / $20.00) | 1,050,000 | https://openai.com/api/pricing/ | 2026-12-15 |
-| **OpenAI** | GPT-6.2 Sol (`gpt-6.2-sol`) | Mid-tier | $2.00 | $10.00 | $2.50 (30m) | $0.10 | 1,024 | 50% off ($1.00 / $5.00) | 1,050,000 | https://openai.com/api/pricing/ | 2026-12-15 |
-| **OpenAI** | GPT-6.1 Terra (`gpt-6.1-terra`) | Mid-tier | $1.00 | $5.00 | $1.25 (30m) | $0.05 | 1,024 | 50% off ($0.50 / $2.50) | 1,050,000 | https://openai.com/api/pricing/ | 2026-12-15 |
-| **OpenAI** | GPT-6 Luna (`gpt-6-luna`) | Economical | $0.10 | $0.50 | $0.125 (30m) | $0.01 | 1,024 | 50% off ($0.05 / $0.25) | 1,050,000 | https://openai.com/api/pricing/ | 2026-12-15 |
+| **OpenAI** | GPT-6.3 Astra (`gpt-6.3-astra`) | Flagship | $8.00 | $40.00 | $10.00 (30m) | $0.40 | 1,024 | 50% off ($4.00 / $20.00) | 1,050,000 | https://developers.openai.com/api/docs/models/gpt-6.3-astra | 2026-12-17 |
+| **OpenAI** | GPT-6.2 Astra (`gpt-6.2-astra`) | Flagship | $8.00 | $40.00 | $10.00 (30m) | $0.40 | 1,024 | 50% off ($4.00 / $20.00) | 1,050,000 | https://developers.openai.com/api/docs/models/gpt-6.2-astra | 2026-12-17 |
+| **OpenAI** | GPT-6.2 Sol (`gpt-6.2-sol`) | Mid-tier | $2.00 | $10.00 | $2.50 (30m) | $0.10 | 1,024 | 50% off ($1.00 / $5.00) | 1,050,000 | https://developers.openai.com/api/docs/models/gpt-6.2-sol | 2026-12-17 |
+| **OpenAI** | GPT-6.1 Terra (`gpt-6.1-terra`) | Mid-tier | $1.00 | $5.00 | $1.25 (30m) | $0.05 | 1,024 | 50% off ($0.50 / $2.50) | 1,050,000 | https://developers.openai.com/api/docs/models/gpt-6.1-terra | 2026-12-17 |
+| **OpenAI** | GPT-6 Luna (`gpt-6-luna`) | Economical | $0.10 | $0.50 | $0.125 (30m) | $0.01 | 1,024 | 50% off ($0.05 / $0.25) | 1,050,000 | https://developers.openai.com/api/docs/models/gpt-6-luna | 2026-12-17 |
 | **Anthropic** | Claude Opus 5.5 (`claude-opus-5-5`) | Flagship | $4.00 | $20.00 | $5.00 (5m) | $0.20 | 512 | 50% off ($2.00 / $10.00) | 1,000,000 | https://www.anthropic.com/pricing | 2026-12-15 |
 | **Anthropic** | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Mid-tier | $2.00 | $10.00 | $2.50 (5m) | $0.10 | 512 | 50% off ($1.00 / $5.00) | 1,000,000 | https://www.anthropic.com/pricing | 2026-12-15 |
 | **Anthropic** | Claude Haiku 5.5 (`claude-haiku-5-5`) | Economical | $0.10 (≤100K) | $0.50 (≤100K) | $0.125 (5m) | $0.01 | 512 | 50% off ($0.05 / $0.25) | 1,000,000 | https://www.anthropic.com/pricing | 2026-12-15 |
@@ -82,7 +82,7 @@ Verification date: `2026-12-15`
 
 ## Documented Provider Nuances & Edge Cases
 
-1. **OpenAI Long-Context & Batch Exclusivity:** Prompts exceeding `272,000` input tokens scale up to `$16.00/$60.00` on `gpt-6.3-astra` / `gpt-6.2-astra`, `$4.00/$15.00` on `gpt-6.2-sol`, and `$2.00/$7.50` on `gpt-6.1-terra`. OpenAI's Batch API (50% discount) and Prompt Caching (1,024-token minimum) are **mutually exclusive** and cannot be stacked on the same request.
+1. **OpenAI Long-Context & Batch Exclusivity:** Prompts exceeding `272,000` input tokens scale up to `$16.00/$60.00` on `gpt-6.3-astra` / `gpt-6.2-astra`, `$4.00/$15.00` on `gpt-6.2-sol`, `$2.00/$7.50` on `gpt-6.1-terra`, and `$0.20/$0.75` on `gpt-6-luna` (2x input/cache and 1.5x output). OpenAI's Batch API (50% discount) and Prompt Caching (1,024-token minimum) are **mutually exclusive** and cannot be stacked on the same request.
 2. **Anthropic Long-Context & Stacking:** `claude-haiku-5-5` bills at `$0.10/$0.50` for prompts `<= 100,000` tokens and `$0.50/$2.50` above `100,000` tokens. While Anthropic documents that Message Batches can stack with best-effort prompt caching, TokenPilot models caching conservatively on synchronous traffic only so savings are never overstated.
 3. **Google Gemini Implicit Caching:** Gemini 4 (`gemini-4-carbon`, `gemini-4-hydrogen`) uses automatic implicit caching only (`>= 4,096` shared prefix tokens, 95% read discount, zero storage fee). `gemini-3.5-flash-lite` explicit caching carries a `$1.00/M tokens/hour` storage fee; TokenPilot subtracts monthly storage fees and clamps net caching savings to `$0` if storage exceeds read savings. Also note that Gemini thinking tokens bill as output tokens.
 4. **Mistral Caching Availability:** `mistral-large-4` supports prompt caching via `prompt_cache_key` in 64-token blocks; `mistral-small-4` and `ministral-3-3b` list cached input as unavailable on Mistral's pricing page.

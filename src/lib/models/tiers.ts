@@ -58,7 +58,7 @@ export const MODEL_TASK_PROFILES: Record<string, ModelTaskProfile> = {
     },
     evidenceSummary:
       "High-efficiency GPT-6 workhorse delivering strong quality across chat, coding, and RAG at 4x lower list cost than Astra.",
-    evidenceUrl: "https://openai.com/api/pricing/",
+    evidenceUrl: "https://developers.openai.com/api/docs/pricing",
     uncertaintyNote:
       "Sits in the strong_mid bracket below GPT-6.3 Astra and Claude Opus 5.5 on hardest multi-step coding/reasoning evals.",
   },
@@ -73,7 +73,7 @@ export const MODEL_TASK_PROFILES: Record<string, ModelTaskProfile> = {
     },
     evidenceSummary:
       "Balanced $1/$5 GPT-6 tier well suited to multimodal chat, summarisation, and RAG.",
-    evidenceUrl: "https://openai.com/api/pricing/",
+    evidenceUrl: "https://developers.openai.com/api/docs/pricing",
     uncertaintyNote:
       "Verify complex repository-level coding and multi-step tool chains against Sol or Astra before migrating.",
   },
@@ -88,7 +88,7 @@ export const MODEL_TASK_PROFILES: Record<string, ModelTaskProfile> = {
     },
     evidenceSummary:
       "High accuracy on structured JSON extraction and single-turn classification at 80x lower price than Astra.",
-    evidenceUrl: "https://openai.com/api/pricing/",
+    evidenceUrl: "https://developers.openai.com/api/docs/pricing",
     uncertaintyNote:
       "Not recommended for complex multi-step planning or ambiguous legal/code reasoning without eval verification.",
   },

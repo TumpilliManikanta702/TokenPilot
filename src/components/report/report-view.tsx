@@ -344,8 +344,8 @@ export function ReportView({
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-slate-800/80 bg-[#060913] p-4 space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                  Recommendation: {line.currentModel.modelName} -&gt;{" "}
-                  {line.recommendedModel.modelName}
+                  Recommendation: {line.currentModel.modelName} ({line.currentModel.apiModelId}) -&gt;{" "}
+                  {line.recommendedModel.modelName} ({line.recommendedModel.apiModelId})
                 </p>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {line.downgradeReason}
@@ -411,7 +411,9 @@ export function ReportView({
                               </Badge>
                             )}
                           </div>
-                          <div className="text-slate-500">{alt.providerName}</div>
+                          <div className="text-slate-400 font-mono text-[11px]">
+                            {alt.providerName} · {alt.modelId}
+                          </div>
                         </td>
                         <td className="px-4 py-3 font-mono text-slate-300">
                           {alt.capabilityTier.replace("_", " ")}

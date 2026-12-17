@@ -341,14 +341,14 @@ export function WorkloadForm({
                 >
                   {providerModels.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.modelName} (${m.inputPerMillionUsd}/$
-                      {m.outputPerMillionUsd})
+                      {m.modelName} ({m.apiModelId}) — ${m.inputPerMillionUsd}/$
+                      {m.outputPerMillionUsd}
                     </option>
                   ))}
                 </Select>
                 {selectedModel && (
                   <p className="text-[11px] text-slate-500 font-mono">
-                    {selectedModel.providerTier} ·{" "}
+                    {selectedModel.apiModelId} · {selectedModel.providerTier} ·{" "}
                     {selectedModel.contextWindow.toLocaleString("en-US")} ctx
                   </p>
                 )}

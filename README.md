@@ -92,11 +92,11 @@ See [.env.example](.env.example) for the full template. All API keys remain serv
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run lint        # ESLint (Next.js + React Compiler checks)
-npm run test:run    # Vitest (28 tests across 4 suites; mocks external APIs)
+npm run test:run    # Vitest (31 tests across 5 suites; mocks external APIs)
 npm run build       # Production Next.js Turbopack build
 ```
 
-See [TESTS.md](TESTS.md) for the complete inventory of all 28 automated tests.
+See [TESTS.md](TESTS.md) for the complete inventory of all 31 automated tests.
 
 ---
 

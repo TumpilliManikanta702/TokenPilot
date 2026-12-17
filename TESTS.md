@@ -16,7 +16,7 @@ npm run typecheck && npm run lint && npm run test:run && npm run build
 
 ---
 
-## Test Suite Breakdown (28 Tests Across 4 Suites)
+## Test Suite Breakdown (31 Tests Across 5 Suites)
 
 ### 1. Cost Engine Suite — [tests/cost-engine/cost-engine.test.ts](tests/cost-engine/cost-engine.test.ts) (10 tests)
 
@@ -57,3 +57,9 @@ npm run typecheck && npm run lint && npm run test:run && npm run build
 - **Test 18 — Low-Savings Honest Message (`<$50/mo`):** Verifies honest efficiency message and `"Get notified when prices change for your stack"` CTA render below `$50/mo`.
 - **Test 19 — Public Report View Privacy:** Verifies `ReportView` renders workload lines, top-3 comparisons, and explicit PII exclusion notice.
 - **Test 24 — Reload Persistence & Review Confirmation Gate:** Verifies `/analyzer` preserves the AI confirmation gate after `localStorage` reload and stores zero email/company PII.
+
+### 5. Registry Governance & Source Parity Suite — [tests/models/registry-verification.test.ts](tests/models/registry-verification.test.ts) (3 tests)
+
+- **Test 29 — Registry URL, Date & Rate Invariants:** Verifies every model entry enforces `https://` official documentation URLs (with OpenAI pointing directly to `developers.openai.com/api/docs/pricing`), `YYYY-MM-DD` check dates, positive prices (`output >= input`), and valid context windows.
+- **Test 30 — OpenAI Allowlist & Verified Pricing Lock:** Prevents unverified OpenAI model IDs or modified standard/cache/batch/`>272K` long-context prices (`gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`) from silently entering the catalog.
+- **Test 31 — `PRICING_SOURCES.md` Parity:** Reads `PRICING_SOURCES.md` directly and verifies every registered OpenAI `apiModelId`, input/output rate, and model doc URL matches the documentation verbatim.
