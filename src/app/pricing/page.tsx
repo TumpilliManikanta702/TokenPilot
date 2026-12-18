@@ -83,7 +83,7 @@ export default function PricingPage() {
                           <div className="font-medium text-slate-100">
                             {m.modelName}
                           </div>
-                          <div className="font-mono text-xs text-slate-500">
+                          <div className="font-mono text-xs text-slate-400">
                             {m.apiModelId}
                           </div>
                         </td>
@@ -119,7 +119,7 @@ export default function PricingPage() {
                               </p>
                             </div>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-slate-500">
+                            <span className="inline-flex items-center gap-1 text-slate-400">
                               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                               Unavailable
                             </span>
@@ -141,11 +141,11 @@ export default function PricingPage() {
                             </div>
                           ) : (
                             <div className="space-y-1">
-                              <span className="inline-flex items-center gap-1 text-slate-500">
+                              <span className="inline-flex items-center gap-1 text-slate-400">
                                 <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                                 Unavailable
                               </span>
-                              <p className="text-slate-500 leading-relaxed">
+                              <p className="text-slate-400 leading-relaxed">
                                 {m.batch.notes}
                               </p>
                             </div>

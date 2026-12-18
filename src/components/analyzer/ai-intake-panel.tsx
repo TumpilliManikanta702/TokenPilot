@@ -138,12 +138,12 @@ export function AiIntakePanel({
           className="w-full rounded-xl border border-slate-800 bg-[#060913] p-3.5 text-sm text-slate-100 placeholder:text-slate-600 focus-visible:outline-none focus-visible:border-cyan-400/70 focus-visible:ring-2 focus-visible:ring-cyan-400/30"
         />
         <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-500">
+          <span className="text-slate-400">
             Missing numbers remain blank or flagged as inferred for your review.
           </span>
           <span
             className={`font-mono tabular-nums ${
-              overLimit ? "text-rose-400" : "text-slate-500"
+              overLimit ? "text-rose-400" : "text-slate-400"
             }`}
           >
             {charCount.toLocaleString("en-US")} / {MAX_CHARS.toLocaleString("en-US")}

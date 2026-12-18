@@ -97,7 +97,7 @@ export function ReportView({
               Pricing verified {report.pricingVerifiedAt}
             </span>
             {createdAt && (
-              <span className="font-mono text-xs text-slate-500">
+              <span className="font-mono text-xs text-slate-400">
                 · Generated {createdAt.slice(0, 10)}
               </span>
             )}
@@ -257,7 +257,7 @@ export function ReportView({
                         ? "text-slate-200"
                         : row.value < -0.001
                           ? "text-emerald-300"
-                          : "text-slate-500"
+                          : "text-slate-400"
                     }`}
                   >
                     {row.value < -0.001
@@ -499,7 +499,7 @@ export function ReportView({
         </div>
 
         <div className="border-t border-slate-800/80 pt-4">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Pricing sources referenced (verified {report.pricingVerifiedAt}):{" "}
             {report.pricingReferences.map((ref, i) => (
               <span key={`${ref.providerName}-${ref.modelName}`}>

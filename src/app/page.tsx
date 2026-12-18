@@ -68,7 +68,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Free engineering tool · See your full financial report before entering any
             email address
           </p>

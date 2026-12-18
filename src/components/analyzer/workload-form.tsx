@@ -347,7 +347,7 @@ export function WorkloadForm({
                   ))}
                 </Select>
                 {selectedModel && (
-                  <p className="text-[11px] text-slate-500 font-mono">
+                  <p className="text-[11px] text-slate-400 font-mono">
                     {selectedModel.apiModelId} · {selectedModel.providerTier} ·{" "}
                     {selectedModel.contextWindow.toLocaleString("en-US")} ctx
                   </p>
@@ -660,7 +660,7 @@ export function WorkloadForm({
               }
               className="w-full accent-cyan-400 cursor-pointer"
             />
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-400">
               Routes this share of unbatched synchronous requests to a verified
               economical model when task quality requirements permit.
             </p>

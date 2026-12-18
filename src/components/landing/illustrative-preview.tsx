@@ -234,7 +234,7 @@ export function IllustrativePreview() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Non-Double-Counted Savings Attribution
             </h3>
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] font-mono text-slate-400">
               Verified {report.pricingVerifiedAt}
             </span>
           </div>

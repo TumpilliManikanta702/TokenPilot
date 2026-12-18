@@ -43,7 +43,7 @@ TokenPilot helps engineering leaders and founders analyze multi-provider LLM wor
 ### Setup
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/TumpilliManikanta702/TokenPilot.git
 cd TokenPilot
 npm install
 cp .env.example .env.local
@@ -77,7 +77,7 @@ See [.env.example](.env.example) for the full template. All API keys remain serv
 | `GROQ_API_KEY` | For AI intake | `""` | Server-only Groq API key |
 | `GROQ_INTAKE_MODEL` | No | `openai/gpt-oss-20b` | Groq structured extraction model |
 | `RESEND_API_KEY` | For transactional email | `""` | Server-only Resend API key |
-| `RESEND_FROM_EMAIL` | No | `TokenPilot <reports@tokenpilot.dev>` | Verified sender address in Resend |
+| `RESEND_FROM_EMAIL` | No | `TokenPilot <reports@tokenpilot.dev>` | Verified sender address (`TokenPilot <onboarding@resend.dev>` for Resend sandbox) |
 | `NEXT_PUBLIC_APP_URL` | Yes in prod | `http://localhost:3000` | Canonical base URL for share links & OG cards |
 | `LLM_DAILY_BUDGET_USD` | No | `5.00` | Server-enforced cap (hard ceiling `<= 5.00`) |
 | `LLM_MAX_INPUT_CHARACTERS` | No | `4000` | Max plain-English character limit |
@@ -102,7 +102,7 @@ See [TESTS.md](TESTS.md) for the complete inventory of all 31 automated tests an
 
 ## Deployment (Vercel + Neon)
 
-- **Production Status (`https://token-pilot-omega.vercel.app`):** Deployed live with GitHub Actions CI (`6316fde`) passing, `/api/health` returning HTTP `200` (`database: true`, `aiIntake: true`, `emailDelivery: true`), Neon PostgreSQL connectivity verified, Groq AI intake configured, public report sharing verified, lead capture persisted in PostgreSQL, and optimization report email delivered and received in the Resend account inbox. *(Note: Resend delivery was verified for the account owner email; arbitrary external recipients require a verified custom sending domain. Deployed mobile Lighthouse scores have not yet been measured.)*
+- **Production Status (`https://token-pilot-omega.vercel.app`):** Deployed live with GitHub Actions CI (`548213a` and prior commits) passing, `/api/health` returning HTTP `200` (`database: true`, `aiIntake: true`, `emailDelivery: true`), Neon PostgreSQL connectivity verified, Groq AI intake configured, public report sharing verified, lead capture persisted in PostgreSQL, and optimization report email delivered and received in the Resend account inbox. Live deployed mobile Lighthouse measurements: `/` **99 Perf / 95 A11y / 100 BP**; `/analyzer` **99 Perf / 97 A11y / 100 BP**. *(Note: Resend delivery was verified for the account owner email; arbitrary external recipients require a verified custom sending domain. Demo video recording remains pending.)*
 
 Setup steps for replicating deployment:
 

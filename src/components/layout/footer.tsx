@@ -23,7 +23,7 @@ export function Footer() {
               real token pricing, prompt caching rules, batch windows, and model routing
               without invented savings.
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Pricing snapshot verified {PRICING_LAST_VERIFIED_DATE}. Financial estimates
               are deterministic calculations based on published provider rate cards, not
               a billing guarantee.
@@ -31,9 +31,9 @@ export function Footer() {
           </div>
 
           <div className="space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Product
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <Link href="/analyzer" className="hover:text-slate-100 transition-colors">
@@ -59,9 +59,9 @@ export function Footer() {
           </div>
 
           <div className="space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Standards
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>Zero login required</li>
               <li>Results before lead capture</li>
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             TokenPilot — Independent engineering project created for the Meterline Round 1
             LLM Cost Optimizer assignment (Meterline is a fictional reference company).

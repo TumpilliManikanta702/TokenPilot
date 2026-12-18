@@ -22,11 +22,11 @@
 **Tomorrow:** Measure mobile Lighthouse against `https://token-pilot-omega.vercel.app`, conduct real customer interviews for `CUSTOMER_CONVERSATIONS.md`, and record walkthrough demo video.
 
 ## Day 4 — 2026-12-18
-**Hours worked:** 0
-**Shipped today:** Not worked yet (upcoming calendar day). Planned: implement UX refinements from customer interviews and verify green GitHub Actions CI across commits.
-**Learned:** Pending.
-**Stuck on:** Pending.
-**Tomorrow:** Record live product walkthrough video and run final Lighthouse mobile audit.
+**Hours worked:** 1
+**Shipped today:** Audited the live production deployment (`https://token-pilot-omega.vercel.app`) and accessibility diagnostics (`lh-prod-home.json` and `lh-prod-analyzer.json`). Added `src/app/robots.ts` and `src/app/sitemap.ts` (replacing `404` responses on `/robots.txt` and `/sitemap.xml` with canonical SEO metadata), fixed the Lighthouse `heading-order` warning in `src/components/layout/footer.tsx` (`<h4>` -> `<h2>`), upgraded low-contrast `text-slate-500` captions to WCAG AA-compliant `text-slate-400` across core pages/forms, and updated `README.md` with the exact repository clone URL and verified Vercel mobile Lighthouse scores (`99/95/100` on `/` and `99/97/100` on `/analyzer`).
+**Learned:** Running Lighthouse directly against the production deployment surfaced subtle heading-hierarchy and `text-slate-500` contrast deductions as well as missing `robots.txt`/`sitemap.xml` routes that functional UI tests alone didn't catch.
+**Stuck on:** `CUSTOMER_CONVERSATIONS.md` (3 real customer interviews), custom Resend sending domain verification for arbitrary external recipients, and walkthrough demo video recording remain pending.
+**Tomorrow:** Conduct real customer interviews for `CUSTOMER_CONVERSATIONS.md`, record the walkthrough demo video, and update `README.md` + `BUILD_LOG.md` Day 5.
 
 ## Day 5 — 2026-12-19
 **Hours worked:** 0

@@ -285,7 +285,7 @@ export function LeadCaptureCard({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-400">
               Private details are stored securely and never displayed on public
               report URLs.
             </p>
