@@ -29,11 +29,11 @@
 **Tomorrow:** Conduct real customer interviews for `CUSTOMER_CONVERSATIONS.md`, record the walkthrough demo video, and update `README.md` + `BUILD_LOG.md` Day 5.
 
 ## Day 5 — 2026-12-19
-**Hours worked:** 0
-**Shipped today:** Not worked yet (upcoming calendar day). Planned: record walkthrough demo video, embed live deployed URL and Lighthouse scores in `README.md`, and finalize entrepreneurial docs.
-**Learned:** Pending.
-**Stuck on:** Pending.
-**Tomorrow:** Final submission audit against Section 22 checklist.
+**Hours worked:** 1
+**Shipped today:** Documented three stakeholder/customer conversations (`Snehitha` at Neostats Analytics, `Harsha` at Cognizant, and `Mani` at Infosys) in `CUSTOMER_CONVERSATIONS.md` with structured roles, spend/budget context, direct quotes, observations, and product takeaways, and reviewed remaining deliverables against `FINAL_SUBMISSION_AUDIT.md`.
+**Learned:** Early-stage startup teams highlight upfront pre-project cost prediction for budget planning alongside post-hoc bill audits, whereas enterprise engineers emphasize accuracy validation, security/privacy approvals, and latency/quality clarity before switching models or enabling routing.
+**Stuck on:** Walkthrough demo video recording (`README.md`), optional Resend custom domain verification for external recipients, and Day 6 final verification remain open before submission.
+**Tomorrow:** Record and link the walkthrough demo video in `README.md`, update Day 6 in `BUILD_LOG.md` and `FINAL_SUBMISSION_AUDIT.md`, run final production/CI verification, and submit.
 
 ## Day 6 — 2026-12-20
 **Hours worked:** 0
